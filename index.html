@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unk3nown Trio 𖤝</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--neon:#00f5ff;--neon2:#ff006e;--acc:#7c3aed;--gold:#ffd700;--green:#00ff88}
+body{background:#000;color:#fff;font-family:'Rajdhani',sans-serif;font-size:14px;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:.8rem 2rem;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,245,255,.12)}
+.nav-logo{font-family:‘Orbitron’,monospace;font-size:.9rem;font-weight:700;color:var(–neon);text-shadow:0 0 10px var(–neon);text-decoration:none}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(–neon)}
+
+.wrap{width:100%;max-width:900px;margin:0 auto}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 3rem;overflow:hidden;background:#000}
+.grid-bg{position:absolute;inset:0;opacity:.08;background-image:linear-gradient(rgba(0,245,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,1) 1px,transparent 1px);background-size:40px 40px;animation:gScroll 6s linear infinite}
+@keyframes gScroll{0%{background-position:0 0}100%{background-position:0 40px}}
+.glow{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(0,245,255,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:glowPulse 3s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.7}50%{opacity:1}}
+.sparks{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sp-dot{position:absolute;width:2px;height:2px;border-radius:50%;animation:spFly 3s ease-in infinite}
+@keyframes spFly{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(–dx),var(–dy))}}
+.sym{font-size:3rem;display:block;position:relative;z-index:2;animation:floatY 4s ease-in-out infinite;filter:drop-shadow(0 0 16px var(–neon))}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.logo{font-family:‘Orbitron’,monospace;font-size:clamp(2.2rem,7vw,4rem);font-weight:900;line-height:1.1;position:relative;z-index:2;margin:.5rem 0 .3rem;text-transform:uppercase}
+.lo-w{color:#fff;text-shadow:0 0 25px rgba(0,245,255,.4)}
+.lo-n{color:var(–neon);text-shadow:0 0 18px var(–neon)}
+.lo-r{color:var(–neon2);text-shadow:0 0 18px var(–neon2)}
+.tag{font-size:.8rem;letter-spacing:.3em;color:rgba(255,255,255,.4);text-transform:uppercase;position:relative;z-index:2;margin-bottom:1.5rem}
+.bike-hero{position:relative;z-index:2;margin:.5rem auto;width:320px;animation:bikeFloat 5s ease-in-out infinite}
+@keyframes bikeFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes zap{0%,100%{opacity:.9}50%{opacity:1;transform:scale(1.1)}}
+
+/* TICKER */
+.ticker{background:rgba(0,245,255,.04);border-top:1px solid rgba(0,245,255,.15);border-bottom:1px solid rgba(0,245,255,.15);padding:.5rem 0;overflow:hidden}
+.tick-inner{display:flex;white-space:nowrap;animation:tick 20s linear infinite}
+.tick-item{padding:0 2.5rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(0,245,255,.6)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:3rem 2rem;max-width:900px;margin:0 auto}
+.sec-title{font-family:‘Orbitron’,monospace;font-size:1rem;font-weight:700;text-transform:uppercase;margin-bottom:1.2rem;display:inline-block;position:relative}
+.sec-title::after{content:’’;position:absolute;bottom:-5px;left:0;width:100%;height:1.5px;background:linear-gradient(90deg,var(–neon),var(–neon2))}
+
+/* CREW */
+.crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.mc{background:rgba(255,255,255,.03);border:1px solid rgba(0,245,255,.15);border-radius:12px;padding:1rem .8rem;text-align:center;position:relative;overflow:hidden;transition:all .3s}
+.mc:hover{transform:translateY(-3px)}
+.mc::before{content:’’;position:absolute;top:0;left:-100%;width:100%;height:1.5px;background:linear-gradient(90deg,transparent,var(–neon),transparent);animation:scan 3s linear infinite}
+@keyframes scan{0%{left:-100%}100%{left:200%}}
+.av{width:52px;height:52px;border-radius:50%;margin:0 auto .6rem;display:flex;align-items:center;justify-content:center;font-family:‘Orbitron’,monospace;font-size:.85rem;font-weight:900}
+.mn{font-family:‘Orbitron’,monospace;font-size:.75rem;font-weight:700;color:var(–neon)}
+.mr{font-size:.62rem;letter-spacing:.08em;color:rgba(255,255,255,.35);text-transform:uppercase;margin-top:.2rem}
+.owner-badge{display:inline-block;margin-top:.4rem;padding:.18rem .5rem;border-radius:4px;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);color:var(–gold)}
+
+/* BIKE CARDS */
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.bc{border-radius:12px;padding:1rem;transition:all .3s;position:relative;overflow:hidden}
+.bc::before{content:’’;position:absolute;top:0;left:-100%;width:100%;height:1.5px;animation:scan 4s linear infinite}
+.bc-tazz{background:rgba(0,245,255,.04);border:1px solid rgba(0,245,255,.2)}
+.bc-tazz::before{background:linear-gradient(90deg,transparent,var(–neon),transparent)}
+.bc-tazz:hover{border-color:var(–neon);background:rgba(0,245,255,.08)}
+.bc-ceejay{background:rgba(255,0,110,.04);border:1px solid rgba(255,0,110,.2)}
+.bc-ceejay::before{background:linear-gradient(90deg,transparent,var(–neon2),transparent)}
+.bc-ceejay:hover{border-color:var(–neon2);background:rgba(255,0,110,.08)}
+.bc-tristan{background:rgba(0,255,136,.04);border:1px solid rgba(0,255,136,.2)}
+.bc-tristan::before{background:linear-gradient(90deg,transparent,var(–green),transparent)}
+.bc-tristan:hover{border-color:var(–green);background:rgba(0,255,136,.08)}
+.bowner{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem;opacity:.6}
+.bmodel{font-family:‘Orbitron’,monospace;font-size:.95rem;font-weight:900;margin-bottom:.7rem}
+.bsp{display:flex;justify-content:space-between;padding:.28rem 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.72rem}
+.bsp:last-child{border-bottom:none}
+.bsl{color:rgba(255,255,255,.35)}
+.bsv{font-family:‘Orbitron’,monospace;font-size:.65rem}
+
+/* DREAM */
+.dream-header{display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem}
+.dream-badge{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .6rem;border-radius:4px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.3);color:var(–gold);white-space:nowrap}
+.dream-card{border-radius:12px;padding:1rem;transition:all .3s;position:relative;overflow:hidden}
+.dream-card::after{content:’’;position:absolute;inset:0;border-radius:12px;pointer-events:none;animation:shimmer 4s linear infinite;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.04) 50%,transparent 60%);background-size:200% 100%}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.dream-card::before{content:’’;position:absolute;top:0;left:-100%;width:100%;height:1.5px;animation:scan 3.5s linear infinite}
+.dream-tazz{background:rgba(0,245,255,.05);border:1px solid rgba(0,245,255,.2)}
+.dream-tazz::before{background:linear-gradient(90deg,transparent,var(–neon),transparent)}
+.dream-tazz:hover{border-color:var(–neon);background:rgba(0,245,255,.1)}
+.dream-ceejay{background:rgba(255,0,110,.05);border:1px solid rgba(255,0,110,.2)}
+.dream-ceejay::before{background:linear-gradient(90deg,transparent,var(–neon2),transparent)}
+.dream-ceejay:hover{border-color:var(–neon2);background:rgba(255,0,110,.1)}
+.dream-tristan{background:rgba(0,255,136,.05);border:1px solid rgba(0,255,136,.2)}
+.dream-tristan::before{background:linear-gradient(90deg,transparent,var(–green),transparent)}
+.dream-tristan:hover{border-color:var(–green);background:rgba(0,255,136,.1)}
+.dream-label{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;opacity:.5;margin-bottom:.25rem}
+.dream-name{font-family:‘Orbitron’,monospace;font-size:.9rem;font-weight:900;margin-bottom:.6rem;line-height:1.3}
+
+/* DONATE */
+.donate-box{background:rgba(255,0,110,.04);border:1px solid rgba(255,0,110,.18);border-radius:16px;padding:1.5rem}
+.dt{font-family:‘Orbitron’,monospace;font-size:1rem;font-weight:700;color:var(–neon2);margin-bottom:.4rem}
+.dd{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.6;margin-bottom:1.2rem}
+.dcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.dc{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:1rem}
+.dp{font-family:‘Orbitron’,monospace;font-size:.8rem;font-weight:700;margin-bottom:.18rem}
+.ds{font-size:.62rem;color:rgba(255,255,255,.3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.8rem}
+.dbtns{display:flex;flex-direction:column;gap:.5rem}
+.btn{display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem .8rem;border-radius:8px;font-family:‘Rajdhani’,sans-serif;font-size:.75rem;font-weight:600;text-decoration:none;letter-spacing:.05em;text-transform:uppercase;border:none;cursor:pointer;transition:all .2s;width:100%}
+.bpp{background:rgba(0,112,186,.15);border:1px solid rgba(0,112,186,.4);color:#009cde}
+.bpp:hover{background:rgba(0,112,186,.3)}
+.bgf{background:rgba(2,160,97,.15);border:1px solid rgba(2,160,97,.4);color:#02a061}
+.bgf:hover{background:rgba(2,160,97,.3)}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;border-top:1px solid rgba(255,255,255,.05);font-size:.7rem;letter-spacing:.1em;color:rgba(255,255,255,.2)}
+.fl{font-family:‘Orbitron’,monospace;font-size:.95rem;color:var(–neon);text-shadow:0 0 10px var(–neon);margin-bottom:.4rem}
+
+@media(max-width:600px){
+.crew{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bgrid{grid-template-columns:repeat(1,1fr)}
+.dcards{grid-template-columns:1fr}
+.nav-links{gap:.8rem}
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">UNK3NOWN 𖤝</a>
+  <div class="nav-links">
+    <a href="#crew">Crew</a>
+    <a href="#rides">Rides</a>
+    <a href="#dreams">Dreams</a>
+    <a href="#support">Support</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+  <div class="sparks" id="sparks"></div>
+  <span class="sym">𖤝</span>
+  <div class="logo">
+    <span class="lo-w">Unk</span><span class="lo-n">3</span><span class="lo-w">nown </span><span class="lo-r">Trio</span>
+  </div>
+  <p class="tag">Electric · Underground · Unstoppable</p>
+
+  <svg class="bike-hero" width="320" height="160" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="68" cy="110" r="38" stroke="#00f5ff" stroke-width="3" fill="none" opacity=".6"/>
+    <circle cx="68" cy="110" r="6" fill="#00f5ff" opacity=".8"/>
+    <g style="transform-origin:68px 110px;animation:spin 2s linear infinite">
+      <line x1="68" y1="72" x2="68" y2="148" stroke="#00f5ff" stroke-width="1" opacity=".4"/>
+      <line x1="30" y1="110" x2="106" y2="110" stroke="#00f5ff" stroke-width="1" opacity=".4"/>
+      <line x1="41" y1="83" x2="95" y2="137" stroke="#00f5ff" stroke-width="1" opacity=".4"/>
+      <line x1="41" y1="137" x2="95" y2="83" stroke="#00f5ff" stroke-width="1" opacity=".4"/>
+    </g>
+    <circle cx="252" cy="110" r="38" stroke="#ff006e" stroke-width="3" fill="none" opacity=".6"/>
+    <circle cx="252" cy="110" r="6" fill="#ff006e" opacity=".8"/>
+    <g style="transform-origin:252px 110px;animation:spin 2s linear infinite">
+      <line x1="252" y1="72" x2="252" y2="148" stroke="#ff006e" stroke-width="1" opacity=".4"/>
+      <line x1="214" y1="110" x2="290" y2="110" stroke="#ff006e" stroke-width="1" opacity=".4"/>
+      <line x1="225" y1="83" x2="279" y2="137" stroke="#ff006e" stroke-width="1" opacity=".4"/>
+      <line x1="225" y1="137" x2="279" y2="83" stroke="#ff006e" stroke-width="1" opacity=".4"/>
+    </g>
+    <polyline points="106,110 140,60 200,60 240,110" stroke="#7c3aed" stroke-width="3" fill="none"/>
+    <line x1="160" y1="60" x2="160" y2="110" stroke="#7c3aed" stroke-width="2" opacity=".5"/>
+    <rect x="148" y="64" width="44" height="18" rx="4" fill="rgba(0,245,255,.1)" stroke="#00f5ff" stroke-width="1.5"/>
+    <rect x="152" y="67" width="8" height="12" rx="2" fill="#00f5ff" opacity=".7"/>
+    <rect x="163" y="67" width="8" height="12" rx="2" fill="#00f5ff" opacity=".5"/>
+    <rect x="174" y="67" width="8" height="12" rx="2" fill="#00f5ff" opacity=".3"/>
+    <line x1="200" y1="60" x2="210" y2="38" stroke="#fff" stroke-width="2" opacity=".7"/>
+    <line x1="200" y1="38" x2="222" y2="38" stroke="#fff" stroke-width="3" opacity=".8"/>
+    <rect x="130" y="56" width="30" height="6" rx="3" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+    <path d="M168 28 L158 50 L166 50 L156 72 L175 46 L167 46 Z" fill="#ffd700" opacity=".9" style="animation:zap 1.5s ease-in-out infinite"/>
+    <line x1="0" y1="100" x2="30" y2="100" stroke="#00f5ff" stroke-width="1.5" opacity=".3"/>
+    <line x1="0" y1="115" x2="20" y2="115" stroke="#00f5ff" stroke-width="1" opacity=".2"/>
+  </svg>
+</div>
+
+<!-- TICKER -->
+
+<div class="ticker">
+  <div class="tick-inner">
+    <span class="tick-item">&#9889; Electric Power</span>
+    <span class="tick-item">𖤝 Unk3nown Trio</span>
+    <span class="tick-item">&#9889; 72V 5000W BRZ</span>
+    <span class="tick-item">𖤝 Stark Varg 104mph</span>
+    <span class="tick-item">&#9889; Light Bee X 80mph</span>
+    <span class="tick-item">𖤝 Dream Builds Loading</span>
+    <span class="tick-item">&#9889; Electric Power</span>
+    <span class="tick-item">𖤝 Unk3nown Trio</span>
+    <span class="tick-item">&#9889; 72V 5000W BRZ</span>
+    <span class="tick-item">𖤝 Stark Varg 104mph</span>
+    <span class="tick-item">&#9889; Light Bee X 80mph</span>
+    <span class="tick-item">𖤝 Dream Builds Loading</span>
+  </div>
+</div>
+
+<!-- CREW -->
+
+<section id="crew">
+  <div class="sec-title">The Crew</div>
+  <div class="crew">
+    <div class="mc" style="border-color:rgba(0,245,255,.3)">
+      <div class="av" style="background:linear-gradient(135deg,#00f5ff,#0066cc);color:#000">TZ</div>
+      <div class="mn">Tazz</div>
+      <div class="mr">Rider</div>
+      <div class="owner-badge">&#9733; Owner</div>
+    </div>
+    <div class="mc" style="border-color:rgba(255,0,110,.3)">
+      <div class="av" style="background:linear-gradient(135deg,#ff006e,#7c3aed);color:#fff">CJ</div>
+      <div class="mn" style="color:var(--neon2)">Ceejay</div>
+      <div class="mr">Rider</div>
+      <div class="owner-badge">&#9733; Owner</div>
+    </div>
+    <div class="mc" style="border-color:rgba(0,255,136,.2)">
+      <div class="av" style="background:linear-gradient(135deg,#00ff88,#00a855);color:#000">TR</div>
+      <div class="mn" style="color:var(--green)">Tristan</div>
+      <div class="mr">Co-Founder</div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT RIDES -->
+
+<section id="rides" style="padding-top:0">
+  <div class="sec-title">Our Rides</div>
+  <div class="bgrid">
+    <div class="bc bc-tazz">
+      <div class="bowner" style="color:var(--neon)">Tazz</div>
+      <div class="bmodel" style="color:var(--neon)">BRZ</div>
+      <div class="bsp"><span class="bsl">Voltage</span><span class="bsv" style="color:var(--neon)">72V</span></div>
+      <div class="bsp"><span class="bsl">Motor</span><span class="bsv" style="color:var(--neon)">5000W</span></div>
+      <div class="bsp"><span class="bsl">Top Speed</span><span class="bsv" style="color:var(--neon)">50 mph</span></div>
+      <div class="bsp"><span class="bsl">Range</span><span class="bsv" style="color:var(--neon)">60 mi</span></div>
+    </div>
+    <div class="bc bc-ceejay">
+      <div class="bowner" style="color:var(--neon2)">Ceejay</div>
+      <div class="bmodel" style="color:var(--neon2)">BRZ</div>
+      <div class="bsp"><span class="bsl">Voltage</span><span class="bsv" style="color:var(--neon2)">72V</span></div>
+      <div class="bsp"><span class="bsl">Motor</span><span class="bsv" style="color:var(--neon2)">5000W</span></div>
+      <div class="bsp"><span class="bsl">Top Speed</span><span class="bsv" style="color:var(--neon2)">50 mph</span></div>
+      <div class="bsp"><span class="bsl">Range</span><span class="bsv" style="color:var(--neon2)">60 mi</span></div>
+    </div>
+    <div class="bc bc-tristan">
+      <div class="bowner" style="color:var(--green)">Tristan</div>
+      <div class="bmodel" style="color:var(--green)">BRZ</div>
+      <div class="bsp"><span class="bsl">Voltage</span><span class="bsv" style="color:var(--green)">72V</span></div>
+      <div class="bsp"><span class="bsl">Motor</span><span class="bsv" style="color:var(--green)">5000W</span></div>
+      <div class="bsp"><span class="bsl">Top Speed</span><span class="bsv" style="color:var(--green)">50 mph</span></div>
+      <div class="bsp"><span class="bsl">Range</span><span class="bsv" style="color:var(--green)">60 mi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DREAM BUILDS -->
+
+<section id="dreams" style="padding-top:0">
+  <div class="dream-header">
+    <div class="sec-title" style="margin-bottom:0">Dream Builds</div>
+    <div class="dream-badge">&#10024; Wishlist</div>
+  </div>
+  <div class="bgrid">
+    <div class="dream-card dream-tazz">
+      <div class="dream-label" style="color:var(--neon)">Tazz</div>
+      <div class="dream-name" style="color:var(--neon)">Light Bee X</div>
+      <div class="bsp"><span class="bsl">Voltage</span><span class="bsv" style="color:var(--neon)">12V</span></div>
+      <div class="bsp"><span class="bsl">Motor</span><span class="bsv" style="color:var(--neon)">8000W</span></div>
+      <div class="bsp"><span class="bsl">Top Speed</span><span class="bsv" style="color:var(--neon)">80 mph</span></div>
+    </div>
+    <div class="dream-card dream-ceejay">
+      <div class="dream-label" style="color:var(--neon2)">Ceejay</div>
+      <div class="dream-name" style="color:var(--neon2)">Stark Varg</div>
+      <div class="bsp"><span class="bsl">Voltage</span><span class="bsv" style="color:var(--neon2)">360V</span></div>
+      <div class="bsp"><span class="bsl">Power</span><span class="bsv" style="color:var(--neon2)">59.7 kW</span></div>
+      <div class="bsp"><span class="bsl">Top Speed</span><span class="bsv" style="color:var(--neon2)">104 mph</span></div>
+    </div>
+    <div class="dream-card dream-tristan">
+      <div class="dream-label" style="color:var(--green)">Tristan</div>
+      <div class="dream-name" style="color:var(--green)">Light Bee X</div>
+      <div class="bsp"><span class="bsl">Voltage</span><span class="bsv" style="color:var(--green)">12V</span></div>
+      <div class="bsp"><span class="bsl">Motor</span><span class="bsv" style="color:var(--green)">8000W</span></div>
+      <div class="bsp"><span class="bsl">Top Speed</span><span class="bsv" style="color:var(--green)">80 mph</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+
+<section id="support" style="padding-top:0">
+  <div class="donate-box">
+    <div class="dt">&#9889; Support The Crew</div>
+    <p class="dd">Help Tazz &amp; Ceejay keep riding. Every donation funds new gear &amp; upgrades.</p>
+    <div class="dcards">
+      <div class="dc">
+        <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#00f5ff,#0066cc);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:.7rem;font-weight:900;color:#000;flex-shrink:0">TZ</div>
+          <div><div class="dp">Tazz</div><div class="ds">Owner</div></div>
+        </div>
+        <div class="dbtns">
+          <a class="btn bpp" href="https://www.paypal.com/donate" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/></svg>
+            PayPal — Tazz
+          </a>
+          <a class="btn bgf" href="https://www.gofundme.com" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 14.5v-9l7 4.5-7 4.5z"/></svg>
+            GoFundMe — Tazz
+          </a>
+        </div>
+      </div>
+      <div class="dc">
+        <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff006e,#7c3aed);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:.7rem;font-weight:900;color:#fff;flex-shrink:0">CJ</div>
+          <div><div class="dp">Ceejay</div><div class="ds">Owner</div></div>
+        </div>
+        <div class="dbtns">
+          <a class="btn bpp" href="https://www.paypal.com/donate" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/></svg>
+            PayPal — Ceejay
+          </a>
+          <a class="btn bgf" href="https://www.gofundme.com" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 14.5v-9l7 4.5-7 4.5z"/></svg>
+            GoFundMe — Ceejay
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">UNK3NOWN TRIO 𖤝</div>
+  <div>Electric · Underground · Unstoppable</div>
+  <div style="margin-top:.5rem;font-size:.6rem;opacity:.3">&copy; 2026 Unk3nown Trio — All Rights Reserved</div>
+</footer>
+
+<script>
+const s = document.getElementById('sparks');
+for (let i = 0; i < 35; i++) {
+  const d = document.createElement('div');
+  d.className = 'sp-dot';
+  const dx = (Math.random() - 0.5) * 200 + 'px';
+  const dy = (Math.random() - 0.5) * 200 + 'px';
+  d.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*80}%;--dx:${dx};--dy:${dy};animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s;background:${Math.random()>.5?'#00f5ff':'#ff006e'}`;
+  s.appendChild(d);
+}
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+
+</body>
+</html>
